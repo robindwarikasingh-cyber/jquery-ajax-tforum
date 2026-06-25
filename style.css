@@ -12,7 +12,20 @@ header {
     background: linear-gradient(135deg, #0b3d20, #1f8f4d);
     color: white;
     text-align: center;
-    padding: 40px 20px;
+    padding: 45px 20px;
+}
+
+/* Header title */
+header h1 {
+    margin-bottom: 10px;
+    font-size: 42px;
+}
+
+/* Header paragraph */
+header p {
+    max-width: 850px;
+    margin: 0 auto;
+    font-size: 18px;
 }
 
 /* Main content area */
@@ -32,6 +45,12 @@ main {
     border-left: 6px solid #1f8f4d;
 }
 
+/* Section headings */
+.card h2 {
+    color: #0b3d20;
+    margin-top: 0;
+}
+
 /* Buttons */
 button {
     background-color: #0b3d20;
@@ -47,33 +66,6 @@ button {
 /* Button hover effect */
 button:hover {
     background-color: #1f8f4d;
-}
-
-/* jQuery message box */
-.message {
-    background-color: #e9f7ee;
-    border-left: 5px solid #1f8f4d;
-    padding: 15px;
-    margin-top: 18px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-/* Football image */
-#footballImage {
-    width: 100%;
-    max-width: 500px;
-    display: block;
-    margin-top: 18px;
-    border-radius: 12px;
-}
-
-/* Tips section */
-#tips {
-    background-color: #f4f7f2;
-    padding: 15px;
-    margin-top: 18px;
-    border-radius: 8px;
 }
 
 /* Football animation area */
@@ -106,6 +98,81 @@ button:hover {
     color: #1f8f4d;
 }
 
+/* Fan message box */
+.message {
+    background-color: #e9f7ee;
+    border-left: 5px solid #1f8f4d;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Football image */
+#footballImage {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin-top: 18px;
+    border-radius: 12px;
+}
+
+/* Tips section */
+#tips {
+    background-color: #f4f7f2;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 8px;
+}
+
+/* Recent match score result box */
+#scoreResult {
+    background-color: #f4f7f2;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 8px;
+    min-height: 80px;
+}
+
+/* Individual score card */
+.score-card {
+    background-color: white;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border-left: 5px solid #0b3d20;
+}
+
+/* Score card heading */
+.score-card h4 {
+    margin-bottom: 6px;
+    color: #0b3d20;
+}
+
+/* Upcoming fixtures result box */
+#fixtureResult {
+    background-color: #f4f7f2;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 8px;
+    min-height: 80px;
+}
+
+/* Individual fixture card */
+.fixture-card {
+    background-color: white;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border-left: 5px solid #1f8f4d;
+}
+
+/* Fixture card heading */
+.fixture-card h4 {
+    margin-bottom: 6px;
+    color: #0b3d20;
+}
+
 /* AJAX result box */
 #ajaxResult {
     background-color: #f4f7f2;
@@ -115,13 +182,19 @@ button:hover {
     min-height: 80px;
 }
 
-/* Individual AJAX update card */
+/* Individual football update card */
 .update {
     background-color: white;
     padding: 12px;
     margin: 12px 0;
     border-radius: 8px;
     border-left: 5px solid #1f8f4d;
+}
+
+/* Update card heading */
+.update h4 {
+    margin-bottom: 6px;
+    color: #0b3d20;
 }
 
 /* Error message */
@@ -142,7 +215,11 @@ footer {
 /* Mobile-friendly layout */
 @media (max-width: 600px) {
     header h1 {
-        font-size: 26px;
+        font-size: 28px;
+    }
+
+    header p {
+        font-size: 16px;
     }
 
     button {
@@ -150,11 +227,12 @@ footer {
         margin-top: 8px;
     }
 
-    #avatar {
-        left: 70px;
+    #goalMessage {
+        right: 20px;
+        font-size: 28px;
     }
 
-    #kickBall {
-        left: 135px;
+    #ball {
+        font-size: 38px;
     }
 }

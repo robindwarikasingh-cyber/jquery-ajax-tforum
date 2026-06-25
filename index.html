@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jQuery and AJAX Demo</title>
+    <title>World Cup Fan Zone</title>
 
     <!-- Link to external CSS file -->
     <link rel="stylesheet" href="style.css">
@@ -15,23 +15,39 @@
 
 <body>
 
+    <!--
+        Themed Forum 2: jQuery and AJAX
+
+        This page is designed as a football-themed fan site.
+
+        jQuery section:
+        - The Start Match Day button uses fadeIn(), slideDown(), and animate()
+        - The Reset Match Day button uses fadeOut(), slideUp(), and resets the animation
+
+        AJAX sections:
+        - The Load Recent Scores button uses $.ajax()
+        - The Load Next Matches button uses $.ajax()
+        - The Load Latest Football Updates button uses $.ajax()
+        - All AJAX sections load data from football-data.json without refreshing the webpage
+    -->
+
     <header>
-        <h1>jQuery and AJAX Demo</h1>
-        <p>A simple football themed page showing jQuery effects and AJAX data loading.</p>
+        <h1>World Cup Fan Zone</h1>
+        <p>Match day excitement, fan tips, recent scores, upcoming matches, and football updates for the road to World Cup 2026.</p>
     </header>
 
     <main>
 
-        <!-- jQuery Effects Section -->
+        <!-- Football fan interaction section -->
         <section class="card">
-            <h2>Part 1: jQuery Effects</h2>
+            <h2>Match Day Fan Zone</h2>
             <p>
-                jQuery makes it easier to select HTML elements and apply effects such as
-                hiding, showing, fading, sliding, and animation.
+                Start the match day experience with a fan message, World Cup image,
+                match day tips, and a goal celebration.
             </p>
 
-            <button id="showFanDemo">Start Fan Demo</button>
-            <button id="hideFanDemo">Reset Demo</button>
+            <button id="showFanDemo">Start Match Day</button>
+            <button id="hideFanDemo">Reset Match Day</button>
 
             <!-- Football animation area -->
             <div id="ballArea">
@@ -40,7 +56,7 @@
             </div>
 
             <div id="fanMessage" class="message">
-                Welcome football fans! Get ready for the road to World Cup 2026.
+                Welcome football fans! The road to World Cup 2026 is here.
             </div>
 
             <img id="footballImage" src="wcup-image.jpg" alt="World Cup trophy image">
@@ -48,33 +64,59 @@
             <div id="tips">
                 <h3>Match Day Tips</h3>
                 <ul>
-                    <li>Check match times early.</li>
-                    <li>Support your team respectfully.</li>
-                    <li>Enjoy the game with friends and family.</li>
+                    <li>Check match times early so you do not miss kickoff.</li>
+                    <li>Support your team with pride and respect.</li>
+                    <li>Enjoy the game with friends, family, and fellow fans.</li>
                 </ul>
             </div>
-
         </section>
 
-        <!-- AJAX Section -->
+        <!-- Recent match scores section -->
         <section class="card">
-            <h2>Part 2: AJAX Demo</h2>
+            <h2>Recent Match Scores</h2>
             <p>
-                AJAX allows a webpage to request data from another file or server
-                without reloading the entire page.
+                View recent football results from the road to World Cup 2026.
             </p>
 
-            <button id="loadData">Load Football Updates</button>
+            <button id="loadScores">Load Recent Scores</button>
+
+            <div id="scoreResult">
+                Click the button to view recent match scores.
+            </div>
+        </section>
+
+        <!-- Next matches section -->
+        <section class="card">
+            <h2>Next Matches</h2>
+            <p>
+                See upcoming matches that fans can look forward to.
+            </p>
+
+            <button id="loadFixtures">Load Next Matches</button>
+
+            <div id="fixtureResult">
+                Click the button to view the next matches.
+            </div>
+        </section>
+
+        <!-- Football updates section -->
+        <section class="card">
+            <h2>Latest Football Updates</h2>
+            <p>
+                Follow football news, fan reminders, and World Cup updates in one place.
+            </p>
+
+            <button id="loadData">Load Latest Football Updates</button>
 
             <div id="ajaxResult">
-                Click the button to load football updates using AJAX.
+                Click the button to view the latest football fan updates.
             </div>
         </section>
 
     </main>
 
     <footer>
-        <p>Created by Robin Dwarikasingh | Web Application Development</p>
+        <p>Created by Robin Dwarikasingh | World Cup Fan Zone</p>
     </footer>
 
     <script>
@@ -87,7 +129,7 @@
             $("#tips").hide();
             $("#goalMessage").hide();
 
-            // Starts the full fan demo with message, image, tips, and ball animation
+            // Starts the full match day demo with message, image, tips, and ball animation
             $("#showFanDemo").click(function () {
                 $("#fanMessage").fadeIn(600);
                 $("#footballImage").fadeIn(1000);
@@ -110,7 +152,62 @@
                 $("#ball").stop(true, true).css({ left: "0px" });
             });
 
-            // AJAX request to load data from football-data.json
+            // AJAX request to load recent match scores from football-data.json
+            $("#loadScores").click(function () {
+                $.ajax({
+                    url: "football-data.json",
+                    method: "GET",
+                    dataType: "json",
+                    success: function (data) {
+                        let output = "<h3>Recent Scores</h3>";
+
+                        data.scores.forEach(function (item) {
+                            output += `
+                                <div class="score-card">
+                                    <h4>${item.score}</h4>
+                                    <p><strong>Match:</strong> ${item.match}</p>
+                                    <p><strong>Date:</strong> ${item.date}</p>
+                                </div>
+                            `;
+                        });
+
+                        $("#scoreResult").html(output);
+                    },
+                    error: function () {
+                        $("#scoreResult").html("<p class='error'>Unable to load match scores.</p>");
+                    }
+                });
+            });
+
+            // AJAX request to load upcoming matches from football-data.json
+            $("#loadFixtures").click(function () {
+                $.ajax({
+                    url: "football-data.json",
+                    method: "GET",
+                    dataType: "json",
+                    success: function (data) {
+                        let output = "<h3>Upcoming Matches</h3>";
+
+                        data.fixtures.forEach(function (item) {
+                            output += `
+                                <div class="fixture-card">
+                                    <h4>${item.match}</h4>
+                                    <p><strong>Date:</strong> ${item.date}</p>
+                                    <p><strong>Time:</strong> ${item.time}</p>
+                                    <p><strong>Group:</strong> ${item.group}</p>
+                                </div>
+                            `;
+                        });
+
+                        $("#fixtureResult").html(output);
+                    },
+                    error: function () {
+                        $("#fixtureResult").html("<p class='error'>Unable to load next matches.</p>");
+                    }
+                });
+            });
+
+            // AJAX request to load football update data from football-data.json
             $("#loadData").click(function () {
                 $.ajax({
                     url: "football-data.json",

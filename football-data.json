@@ -1,20 +1,70 @@
 {
+  "scores": [
+    {
+      "date": "June 24, 2026",
+      "match": "Switzerland vs Canada",
+      "score": "Switzerland 4 - 1 Canada"
+    },
+    {
+      "date": "June 24, 2026",
+      "match": "Bosnia and Herzegovina vs Qatar",
+      "score": "Bosnia and Herzegovina 3 - 1 Qatar"
+    },
+    {
+      "date": "June 24, 2026",
+      "match": "Scotland vs Brazil",
+      "score": "Scotland 0 - 3 Brazil"
+    },
+    {
+      "date": "June 24, 2026",
+      "match": "Morocco vs Haiti",
+      "score": "Morocco 4 - 2 Haiti"
+    }
+  ],
+  "fixtures": [
+    {
+      "date": "June 25, 2026",
+      "time": "4:00 PM",
+      "group": "Group E",
+      "match": "Ecuador vs Germany"
+    },
+    {
+      "date": "June 25, 2026",
+      "time": "4:00 PM",
+      "group": "Group E",
+      "match": "Curaçao vs Ivory Coast"
+    },
+    {
+      "date": "June 25, 2026",
+      "time": "7:00 PM",
+      "group": "Group F",
+      "match": "Tunisia vs Netherlands"
+    },
+    {
+      "date": "June 25, 2026",
+      "time": "7:00 PM",
+      "group": "Group F",
+      "match": "Japan vs Sweden"
+    },
+    {
+      "date": "June 25, 2026",
+      "time": "10:00 PM",
+      "group": "Group D",
+      "match": "Turkey vs United States"
+    }
+  ],
   "updates": [
     {
       "title": "World Cup 2026 Spotlight",
-      "message": "The 2026 FIFA World Cup is expected to be one of the biggest tournaments because it will include more teams and be hosted across Canada, Mexico, and the United States. This gives football fans more matches, more storylines, and more countries to follow."
+      "message": "The road to World Cup 2026 continues to bring excitement as fans follow group matches, team performances, and standout players."
     },
     {
       "title": "A St. Lucian Fan Perspective",
-      "message": "For fans in Saint Lucia and the wider Caribbean, the World Cup is more than just a tournament. It creates friendly debates, watch parties, and community excitement as people support their favorite teams and players."
+      "message": "For fans in Saint Lucia and the wider Caribbean, football creates friendly debates, watch parties, and community excitement."
     },
     {
       "title": "Fan Preparation Tip",
-      "message": "Before the tournament begins, fans can prepare by checking match schedules, following team news, and planning which games they want to watch. This makes the experience more organized and enjoyable."
-    },
-    {
-      "title": "Why AJAX Is Useful Here",
-      "message": "This section demonstrates how AJAX can load fresh-looking updates into the webpage without refreshing the entire page. This makes the website feel more interactive and responsive for the user."
+      "message": "Fans can prepare by checking match schedules, following team news, and planning which games they want to watch."
     }
   ]
 }
