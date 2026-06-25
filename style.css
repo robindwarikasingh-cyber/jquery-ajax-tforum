@@ -1,0 +1,160 @@
+/* Main page styling */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7f2;
+    color: #1f2d1f;
+    line-height: 1.6;
+}
+
+/* Page header */
+header {
+    background: linear-gradient(135deg, #0b3d20, #1f8f4d);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Main content area */
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Card layout for each section */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid #1f8f4d;
+}
+
+/* Buttons */
+button {
+    background-color: #0b3d20;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    margin: 6px 5px 6px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #1f8f4d;
+}
+
+/* jQuery message box */
+.message {
+    background-color: #e9f7ee;
+    border-left: 5px solid #1f8f4d;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Football image */
+#footballImage {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin-top: 18px;
+    border-radius: 12px;
+}
+
+/* Tips section */
+#tips {
+    background-color: #f4f7f2;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 8px;
+}
+
+/* Football animation area */
+#ballArea {
+    position: relative;
+    height: 110px;
+    margin-top: 20px;
+    background: linear-gradient(to top, #d9f2d9, #ffffff);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d6e6d8;
+}
+
+/* Moving football */
+#ball {
+    position: absolute;
+    left: 0;
+    bottom: 25px;
+    font-size: 45px;
+}
+
+/* Goal message shown after the ball animation */
+#goalMessage {
+    display: none;
+    position: absolute;
+    right: 40px;
+    top: 30px;
+    font-size: 34px;
+    font-weight: bold;
+    color: #1f8f4d;
+}
+
+/* AJAX result box */
+#ajaxResult {
+    background-color: #f4f7f2;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 8px;
+    min-height: 80px;
+}
+
+/* Individual AJAX update card */
+.update {
+    background-color: white;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border-left: 5px solid #1f8f4d;
+}
+
+/* Error message */
+.error {
+    color: red;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background-color: #0b3d20;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    #avatar {
+        left: 70px;
+    }
+
+    #kickBall {
+        left: 135px;
+    }
+}

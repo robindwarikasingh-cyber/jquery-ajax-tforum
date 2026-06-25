@@ -1,0 +1,20 @@
+{
+  "updates": [
+    {
+      "title": "World Cup 2026 Spotlight",
+      "message": "The 2026 FIFA World Cup is expected to be one of the biggest tournaments because it will include more teams and be hosted across Canada, Mexico, and the United States. This gives football fans more matches, more storylines, and more countries to follow."
+    },
+    {
+      "title": "A St. Lucian Fan Perspective",
+      "message": "For fans in Saint Lucia and the wider Caribbean, the World Cup is more than just a tournament. It creates friendly debates, watch parties, and community excitement as people support their favorite teams and players."
+    },
+    {
+      "title": "Fan Preparation Tip",
+      "message": "Before the tournament begins, fans can prepare by checking match schedules, following team news, and planning which games they want to watch. This makes the experience more organized and enjoyable."
+    },
+    {
+      "title": "Why AJAX Is Useful Here",
+      "message": "This section demonstrates how AJAX can load fresh-looking updates into the webpage without refreshing the entire page. This makes the website feel more interactive and responsive for the user."
+    }
+  ]
+}

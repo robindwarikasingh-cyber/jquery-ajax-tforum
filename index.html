@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery and AJAX Demo</title>
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery library from CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>jQuery and AJAX Demo</h1>
+        <p>A simple football themed page showing jQuery effects and AJAX data loading.</p>
+    </header>
+
+    <main>
+
+        <!-- jQuery Effects Section -->
+        <section class="card">
+            <h2>Part 1: jQuery Effects</h2>
+            <p>
+                jQuery makes it easier to select HTML elements and apply effects such as
+                hiding, showing, fading, sliding, and animation.
+            </p>
+
+            <button id="showFanDemo">Start Fan Demo</button>
+            <button id="hideFanDemo">Reset Demo</button>
+
+            <!-- Football animation area -->
+            <div id="ballArea">
+                <div id="ball">⚽</div>
+                <div id="goalMessage">GOAL!</div>
+            </div>
+
+            <div id="fanMessage" class="message">
+                Welcome football fans! Get ready for the road to World Cup 2026.
+            </div>
+
+            <img id="footballImage" src="wcup-image.jpg" alt="World Cup trophy image">
+
+            <div id="tips">
+                <h3>Match Day Tips</h3>
+                <ul>
+                    <li>Check match times early.</li>
+                    <li>Support your team respectfully.</li>
+                    <li>Enjoy the game with friends and family.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- AJAX Section -->
+        <section class="card">
+            <h2>Part 2: AJAX Demo</h2>
+            <p>
+                AJAX allows a webpage to request data from another file or server
+                without reloading the entire page.
+            </p>
+
+            <button id="loadData">Load Football Updates</button>
+
+            <div id="ajaxResult">
+                Click the button to load football updates using AJAX.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created by Robin Dwarikasingh | Web Application Development</p>
+    </footer>
+
+    <script>
+        // Runs after the page has fully loaded
+        $(document).ready(function () {
+
+            // Hide elements when the page first loads
+            $("#fanMessage").hide();
+            $("#footballImage").hide();
+            $("#tips").hide();
+            $("#goalMessage").hide();
+
+            // Starts the full fan demo with message, image, tips, and ball animation
+            $("#showFanDemo").click(function () {
+                $("#fanMessage").fadeIn(600);
+                $("#footballImage").fadeIn(1000);
+                $("#tips").slideDown(800);
+
+                $("#goalMessage").hide();
+                $("#ball").stop(true, true).css({ left: "0px" });
+
+                $("#ball").animate({ left: "260px" }, 1200, function () {
+                    $("#goalMessage").fadeIn(500);
+                });
+            });
+
+            // Resets the demo by hiding content and moving the ball back
+            $("#hideFanDemo").click(function () {
+                $("#fanMessage").fadeOut(400);
+                $("#footballImage").fadeOut(400);
+                $("#tips").slideUp(400);
+                $("#goalMessage").fadeOut(300);
+                $("#ball").stop(true, true).css({ left: "0px" });
+            });
+
+            // AJAX request to load data from football-data.json
+            $("#loadData").click(function () {
+                $.ajax({
+                    url: "football-data.json",
+                    method: "GET",
+                    dataType: "json",
+                    success: function (data) {
+                        let output = "<h3>Football Updates</h3>";
+
+                        data.updates.forEach(function (item) {
+                            output += `
+                                <div class="update">
+                                    <h4>${item.title}</h4>
+                                    <p>${item.message}</p>
+                                </div>
+                            `;
+                        });
+
+                        $("#ajaxResult").html(output);
+                    },
+                    error: function () {
+                        $("#ajaxResult").html("<p class='error'>Unable to load football updates.</p>");
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
